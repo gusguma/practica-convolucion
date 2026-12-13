@@ -42,25 +42,3 @@ def convolucion(imagen, mascara):
             resultado[i, j] = np.sum(vecindad * mascara)
 
     return resultado
-
-if __name__ == "__main__":
-
-    origen = np.array([
-        [1, 2, 0, 0],
-        [5, 3, 0, 4],
-        [0, 0, 0, 7],
-        [9, 3, 0, 0]
-    ])
-
-    mascara = np.array([[1, 1, 1]])
-
-    resultado = convolucion(origen, mascara)
-
-    print("Matriz original:")
-    print(origen)
-
-    print("\nMascara:")
-    print(mascara)
-
-    print("\nResultado de la convolucion:")
-    print(resultado)
