@@ -1,3 +1,4 @@
+import numpy as np
 import matplotlib.pyplot as plt
 
 from imagenes import (
@@ -7,6 +8,12 @@ from imagenes import (
 )
 
 from suavizado import suavizar
+
+from bordes import (
+    detectar_bordes,
+    detectar_bordes_laplaciana,
+    detectar_pasos_por_cero
+)
 
 
 def main():
@@ -31,8 +38,9 @@ def main():
     suavizado5 = suavizar(imagen_ruidosa, 5)
     suavizado7 = suavizar(imagen_ruidosa, 7)
 
-    # Comparacion de resultados
+    # Visualizacion del suavizado
     fig, ax = plt.subplots(ncols=4, figsize=(16, 5))
+    fig.suptitle("Suavizado y reduccion de ruido")
 
     ax[0].imshow(imagen_ruidosa, cmap="gray", vmin=0, vmax=1)
     ax[0].set_title("Imagen original")
@@ -50,6 +58,79 @@ def main():
         imagen.axis("off")
 
     plt.tight_layout()
+
+    # Deteccion de bordes mediante Sobel
+    gradiente_x, gradiente_y, magnitud = detectar_bordes(
+        imagen_bordes
+    )
+
+    # Escala comun para comparar los dos gradientes
+    maximo_gradiente = max(
+        np.max(np.abs(gradiente_x)),
+        np.max(np.abs(gradiente_y))
+    )
+
+    # Visualizacion de Sobel
+    fig, ax = plt.subplots(ncols=4, figsize=(16, 5))
+    fig.suptitle("Deteccion de bordes mediante Sobel")
+
+    ax[0].imshow(imagen_bordes, cmap="gray", vmin=0, vmax=1)
+    ax[0].set_title("Imagen original")
+
+    ax[1].imshow(
+        np.abs(gradiente_x),
+        cmap="gray",
+        vmin=0,
+        vmax=maximo_gradiente
+    )
+    ax[1].set_title("Gradiente X")
+
+    ax[2].imshow(
+        np.abs(gradiente_y),
+        cmap="gray",
+        vmin=0,
+        vmax=maximo_gradiente
+    )
+    ax[2].set_title("Gradiente Y")
+
+    ax[3].imshow(magnitud, cmap="gray")
+    ax[3].set_title("Magnitud del gradiente")
+
+    for imagen in ax:
+        imagen.axis("off")
+
+    plt.tight_layout()
+
+    # Deteccion de bordes mediante Laplaciana
+    laplaciana = detectar_bordes_laplaciana(imagen_bordes)
+
+    pasos_cero = detectar_pasos_por_cero(
+        laplaciana,
+        umbral=0.1
+    )
+
+    # Comparacion entre Sobel y Laplaciana
+    fig, ax = plt.subplots(ncols=4, figsize=(16, 5))
+    fig.suptitle("Comparacion de metodos de deteccion de bordes")
+
+    ax[0].imshow(imagen_bordes, cmap="gray", vmin=0, vmax=1)
+    ax[0].set_title("Imagen original")
+
+    ax[1].imshow(magnitud, cmap="gray")
+    ax[1].set_title("Sobel")
+
+    ax[2].imshow(np.abs(laplaciana), cmap="gray")
+    ax[2].set_title("Respuesta laplaciana")
+
+    ax[3].imshow(pasos_cero, cmap="gray", vmin=0, vmax=1)
+    ax[3].set_title("Pasos por cero")
+
+    for imagen in ax:
+        imagen.axis("off")
+
+    plt.tight_layout()
+
+    # Mostrar todas las figuras
     plt.show()
 
 
