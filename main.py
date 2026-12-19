@@ -7,7 +7,7 @@ from imagenes import (
     informacion_imagen
 )
 
-from suavizado import suavizar
+from suavizado import suavizar, suavizar_gaussiano
 
 from bordes import (
     detectar_bordes,
@@ -37,22 +37,26 @@ def main():
     suavizado3 = suavizar(imagen_ruidosa, 3)
     suavizado5 = suavizar(imagen_ruidosa, 5)
     suavizado7 = suavizar(imagen_ruidosa, 7)
+    gaussiano = suavizar_gaussiano(imagen_ruidosa)
 
     # Visualizacion del suavizado
-    fig, ax = plt.subplots(ncols=4, figsize=(16, 5))
+    fig, ax = plt.subplots(ncols=5, figsize=(18, 5))
     fig.suptitle("Suavizado y reduccion de ruido")
 
     ax[0].imshow(imagen_ruidosa, cmap="gray", vmin=0, vmax=1)
     ax[0].set_title("Imagen original")
 
     ax[1].imshow(suavizado3, cmap="gray", vmin=0, vmax=1)
-    ax[1].set_title("Suavizado 3x3")
+    ax[1].set_title("Media 3x3")
 
     ax[2].imshow(suavizado5, cmap="gray", vmin=0, vmax=1)
-    ax[2].set_title("Suavizado 5x5")
+    ax[2].set_title("Media 5x5")
 
     ax[3].imshow(suavizado7, cmap="gray", vmin=0, vmax=1)
-    ax[3].set_title("Suavizado 7x7")
+    ax[3].set_title("Media 7x7")
+
+    ax[4].imshow(gaussiano, cmap="gray", vmin=0, vmax=1)
+    ax[4].set_title("Gaussiano 3x3")
 
     for imagen in ax:
         imagen.axis("off")
@@ -72,7 +76,7 @@ def main():
 
     # Visualizacion de Sobel
     fig, ax = plt.subplots(ncols=4, figsize=(16, 5))
-    fig.suptitle("Deteccion de bordes mediante Sobel")
+    fig.suptitle("Deteccion de bordes basada en gradiente - Sobel")
 
     ax[0].imshow(imagen_bordes, cmap="gray", vmin=0, vmax=1)
     ax[0].set_title("Imagen original")
